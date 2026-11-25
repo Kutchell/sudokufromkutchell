@@ -74,3 +74,24 @@ body {
 .thick-bottom {
     border-bottom: 3px solid #303B35;
 }
+
+.cell.selected{
+    background-color: #DCE9DF;
+}
+
+.number-pad{
+    display: grid;
+    grid-template-columns:repeat(3, 1fr) ;
+    gap: 10px;
+    margin-top:20px ;
+    width: 100%;
+    max-width: 300px;
+}
+
+.number-btn{
+    padding: 12px;
+    border: 2px solid black;
+    border-radius: 8px;
+    background-color: #F6F5F0;
+    font-size: 20px;
+}

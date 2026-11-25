@@ -1,5 +1,7 @@
 const board = document.querySelector(".sudoku-board")
 
+let selectedCell = null;
+
 for (let i = 0; i < 81; i++ ){
     const cell = document.createElement("div")
     cell.classList.add("cell");
@@ -16,4 +18,14 @@ for (let i = 0; i < 81; i++ ){
     }
 
     board.appendChild(cell);
+
+    cell.addEventListener("click", function() {
+        if (selectedCell !== null) {
+            selectedCell.classList.remove("selected");
+        }
+
+        selectedCell = cell;
+        cell.classList.add("selected");
+    });
+
 }
