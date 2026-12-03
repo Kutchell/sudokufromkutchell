@@ -95,3 +95,8 @@ body {
     background-color: #F6F5F0;
     font-size: 20px;
 }
+
+.cell.error {
+    background-color: #F5DADA;
+    color: #A83232;
+}
