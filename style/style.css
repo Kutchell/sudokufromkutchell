@@ -100,3 +100,9 @@ body {
     background-color: #F5DADA;
     color: #A83232;
 }
+
+.cell.fixed {
+    background-color: #EAEDE8;
+    font-weight: bold;
+    cursor: default;
+}

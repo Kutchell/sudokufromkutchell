@@ -1,11 +1,27 @@
 const board = document.querySelector(".sudoku-board")
 const numberButtons = document.querySelectorAll(".number-btn");
+const puzzle = [
+    5, 3, 0, 0, 7, 0, 0, 0, 0,
+    6, 0, 0, 1, 9, 5, 0, 0, 0,
+    0, 9, 8, 0, 0, 0, 0, 6, 0,
+    8, 0, 0, 0, 6, 0, 0, 0, 3,
+    4, 0, 0, 8, 0, 3, 0, 0, 1,
+    7, 0, 0, 0, 2, 0, 0, 0, 6,
+    0, 6, 0, 0, 0, 0, 2, 8, 0,
+    0, 0, 0, 4, 1, 9, 0, 0, 5,
+    0, 0, 0, 0, 8, 0, 0, 7, 9
+];
 
 let selectedCell = null;
 
 for (let i = 0; i < 81; i++ ){
     const cell = document.createElement("div")
     cell.classList.add("cell");
+
+    if (puzzle[i] !== 0) {
+        cell.textContent = puzzle[i];
+        cell.classList.add("fixed");
+    }
 
     const row = Math.floor(i/9)
     const col = i % 9
@@ -23,6 +39,11 @@ for (let i = 0; i < 81; i++ ){
     board.appendChild(cell);
 
     cell.addEventListener("click", function() {
+
+        if (cell.classList.contains("fixed")) {
+            return;
+        }
+
         if (selectedCell !== null) {
             selectedCell.classList.remove("selected");
         }
@@ -34,6 +55,22 @@ for (let i = 0; i < 81; i++ ){
 
 
 numberButtons.forEach(function(button) {
+
+    document.addEventListener("keydown", function(event) {
+        const value = event.key;
+
+        if (selectedCell === null) {
+            return;
+        }
+
+        if (value >= "1" && value <= "9") {
+            selectedCell.textContent = value;
+            validateBoard();
+        } else if (value === "Backspace" || value === "Delete") {
+            selectedCell.textContent = "";
+        }
+    });
+
     button.addEventListener("click", function() {
         const value = button.textContent.trim();
 
